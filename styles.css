@@ -167,3 +167,43 @@ button.btn { border: 0; cursor: pointer; }
   .section-title { font-size: 38px; }
   .shop, .about-inner, .custom-inner, .contact { padding: 56px 24px; }
 }
+
+
+/* Return & Refund Policy */
+
+.policy-dropdown {
+    margin: 15px 0;
+    text-align: left;
+}
+
+.policy-dropdown summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 0;
+    list-style: none;
+}
+
+.policy-dropdown summary::after {
+    content: "+";
+    float: right;
+    font-size: 18px;
+}
+
+.policy-dropdown[open] summary::after {
+    content: "−";
+}
+
+.policy-content {
+    padding: 15px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.policy-content h3 {
+    margin-bottom: 12px;
+}
+
+.policy-content h4 {
+    margin-top: 15px;
+}
