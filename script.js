@@ -10,3 +10,24 @@ closeButton.addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
+
+
+// Open Return & Refund Policy Popup
+
+function openPolicy() {
+    document.getElementById("policyPopup").style.display = "flex";
+}
+
+// Close Popup
+
+function closePolicy() {
+    document.getElementById("policyPopup").style.display = "none";
+}
+
+// Close when clicking outside the popup
+
+document.getElementById("policyPopup").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closePolicy();
+    }
+});
