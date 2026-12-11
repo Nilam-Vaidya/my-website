@@ -79,12 +79,33 @@ a:hover { color: var(--gold-dark); }
 }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
 .product { display: flex; flex-direction: column; gap: 10px; }
-.product-photo { aspect-ratio: 3 / 4; overflow: hidden; background: var(--white); }
-.product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.product-photo img.contain { object-fit: contain; }
 .product h3 { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--navy); }
 .product p { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--navy); }
 .price { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--navy); }
+
+/* Photo gallery: swipe or use the arrows to see more photos */
+.gallery { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--white); }
+.gallery-track {
+  display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track img {
+  flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover;
+  scroll-snap-align: start; display: block;
+}
+.gallery-track img.contain { object-fit: contain; }
+.gallery-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: rgba(20, 39, 78, 0.85); color: var(--cream);
+  font-size: 26px; line-height: 1; cursor: pointer; padding: 0 0 3px;
+}
+.gallery-arrow:hover { background: var(--navy); }
+.gallery-prev { left: 8px; }
+.gallery-next { right: 8px; }
+.gallery-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 7px; }
+.gallery-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(20, 39, 78, 0.35); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85); }
+.gallery-dot.active { background: var(--navy); }
 
 /* ---------- About ---------- */
 .about { background: var(--sand); }
